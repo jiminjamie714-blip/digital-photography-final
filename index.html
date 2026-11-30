@@ -23,6 +23,18 @@
       padding: 0;
     }
 
+    @font-face {
+      font-family: 'LeferiPointSpecial';
+      src: url('./LeferiPointSpecial.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .brand-font {
+      font-family: 'LeferiPointSpecial', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       background-color: var(--bg);
@@ -469,7 +481,7 @@
       <div class="grid-2">
         <div>
           <span class="part-badge">PART 01 · BRAND INTRODUCTION</span>
-          <h1>당신의 일상을 채우다,<br><span style="color: var(--accent);">comfull</span></h1>
+          <h1>당신의 일상을 채우다,<br><span class="brand-font" style="color: var(--accent);">comfull</span></h1>
           <p class="lead">
             <strong>"Fill Your Everyday"</strong><br>
             매일 마주하는 세탁과 세정의 순간이 번거로운 노동이 아닌,
@@ -478,10 +490,10 @@
         </div>
         <div class="bottle-showcase">
           <div class="bottle-shape">
-            <div class="bottle-label">comfull</div>
+            <div class="bottle-label brand-font">comfull</div>
             <div class="bottle-sub">DAILY CARE</div>
           </div>
-          <p style="font-weight: 700; color: var(--accent);">COMFORT + FULL = comfull</p>
+          <p style="font-weight: 700; color: var(--accent);">COMFORT + FULL = <span class="brand-font">comfull</span></p>
           <p style="font-size: 0.88rem; color: var(--muted); margin-top: 6px;">부담 없는 가격으로 채우는 확실한 일상 만족</p>
         </div>
       </div>
