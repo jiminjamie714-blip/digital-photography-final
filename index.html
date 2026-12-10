@@ -4,17 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ComFull — Deep Scaling Perfume Shampoo Brand Keynote</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg: #F7F5F0;
       --dark-bg: #4A3728;
-      --mocha-bg: #695344;
-      --surface: #ffffff;
       --accent: #3d7a68;
       --accent-olive: #3F4D36;
       --accent-text: #4A3728;
-      --sage-light: #E8EFEA;
       --text: #222624;
       --muted: #66706b;
       --hairline: #DDD6CA;
@@ -27,6 +23,15 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    @font-face {
+      font-family: 'Pretendard Variable';
+      src: url('./PretendardVariable.woff2') format('woff2-variations'),
+           url('./PretendardVariable.woff2') format('woff2');
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
     }
 
     @font-face {
@@ -76,11 +81,6 @@
       border-bottom-color: rgba(247, 245, 240, 0.16);
     }
 
-    header.theme-mocha {
-      background: rgba(105, 83, 68, 0.9);
-      border-bottom-color: rgba(247, 245, 240, 0.18);
-    }
-
     header.theme-hidden {
       opacity: 0;
       pointer-events: none;
@@ -96,8 +96,7 @@
       transition: color 0.4s ease;
     }
 
-    header.theme-dark .brand,
-    header.theme-mocha .brand {
+    header.theme-dark .brand {
       color: #EAE0CE;
     }
 
@@ -111,8 +110,7 @@
       transition: color 0.4s ease;
     }
 
-    header.theme-dark .brand-sub,
-    header.theme-mocha .brand-sub {
+    header.theme-dark .brand-sub {
       color: rgba(234, 224, 206, 0.76);
     }
 
@@ -424,27 +422,6 @@
       mask-image: linear-gradient(90deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.58) 86%, transparent 100%);
     }
 
-    .stage-note {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      z-index: 4;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px dashed #c4b8a6;
-      padding: 5px 11px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
-    .stage-note.dark {
-      color: var(--ivory);
-      background: rgba(47, 35, 26, 0.65);
-      border-color: rgba(247, 245, 240, 0.35);
-    }
-
     .reveal-right {
       padding: 56px 0 56px 64px;
       display: flex;
@@ -519,103 +496,13 @@
       color: rgba(237, 228, 213, 0.64);
     }
 
-    /* Bottle Placeholder Mock */
-    .bottle-mock {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .pump-head {
-      width: 68px;
-      height: 14px;
-      background: #231912;
-      border-radius: 6px 10px 4px 4px;
-      transform: translateX(12px);
-    }
-
-    .pump-neck {
-      width: 26px;
-      height: 22px;
-      background: #4A3728;
-    }
-
-    .pump-collar {
-      width: 48px;
-      height: 16px;
-      background: #231912;
-      border-radius: 5px 5px 0 0;
-    }
-
-    .bottle-cylinder {
-      position: relative;
-      width: 148px;
-      height: 290px;
-      border-radius: 26px 26px 18px 18px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.92), rgba(247,242,235,0.82), rgba(232,223,210,0.9));
-      border: 1px solid rgba(74, 55, 40, 0.25);
-      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.26);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bottle-label-band {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 18%;
-      height: 54%;
-      background: #231B15;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .bottle-label-band .b-top {
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      color: #C9B9A6;
-      margin-bottom: 4px;
-    }
-
-    .bottle-label-band .b-name {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #F7F5F0;
-    }
-
-    .bottle-label-band .b-sub {
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
-      color: rgba(247, 245, 240, 0.72);
-      margin-top: 4px;
-    }
-
-    .bottle-bottom-clear {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 28%;
-      background: linear-gradient(180deg, rgba(235, 224, 206, 0.48), rgba(214, 198, 174, 0.72));
-      border-top: 1px dashed rgba(74, 55, 40, 0.35);
-    }
-
     /* =========================================
-       SLIDE 4: Formula & Safety (Hairline Science + Right Full-Bleed Metaphor)
+       SLIDE 6: Formula & Safety (Hairline Science + Right Full-Bleed Metaphor)
        ========================================= */
     .slide.slide-science {
       padding: 68px 0 0 7.5vw;
       display: grid;
-      grid-template-columns: minmax(0, 56vw) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, min(44vw, 74vh));
       align-items: stretch;
     }
 
@@ -800,39 +687,6 @@
       object-fit: cover;
       object-position: center;
       z-index: 0;
-    }
-
-    .metaphor-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px 20px 68px;
-    }
-
-    .droplet-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 50% 50% 50% 10%;
-      transform: rotate(-45deg);
-      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(168, 198, 182, 0.55));
-      border: 1.5px solid rgba(255,255,255,0.9);
-      box-shadow: 0 12px 24px rgba(63, 77, 54, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .metaphor-center strong {
-      font-size: 0.94rem;
-      color: var(--accent-olive);
-      margin-bottom: 4px;
-    }
-
-    .metaphor-center span {
-      font-size: 0.82rem;
-      color: var(--muted);
     }
 
     .metaphor-bar {
@@ -1075,21 +929,6 @@
       transform: scale(1.04);
     }
 
-    .scent-sig-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #F7F5F0;
-      background: rgba(63, 77, 54, 0.88);
-      padding: 4px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-    }
-
     .scent-info {
       display: flex;
       flex-direction: column;
@@ -1271,6 +1110,41 @@
       font-weight: 600;
       color: rgba(237, 228, 213, 0.88);
       line-height: 1.6;
+    }
+
+    @keyframes closingRiseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-closing .closing-pillars,
+    .slide-closing .closing-brand,
+    .slide-closing .closing-slogan,
+    .slide-closing .closing-divider,
+    .slide-closing .closing-manifesto {
+      opacity: 0;
+      transform: translateY(18px);
+      will-change: opacity, transform;
+    }
+
+    .slide-closing.active .closing-pillars {
+      animation: closingRiseIn 1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
+    }
+
+    .slide-closing.active .closing-brand {
+      animation: closingRiseIn 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) 0.26s both;
+    }
+
+    .slide-closing.active .closing-slogan {
+      animation: closingRiseIn 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) 0.44s both;
+    }
+
+    .slide-closing.active .closing-divider {
+      animation: closingRiseIn 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s both;
+    }
+
+    .slide-closing.active .closing-manifesto {
+      animation: closingRiseIn 1.1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.72s both;
     }
   </style>
 </head>
@@ -1479,7 +1353,6 @@
         <div class="scent-gallery">
           <div class="scent-card">
             <div class="scent-photo">
-              <span class="scent-sig-badge">SIGNATURE</span>
               <img src="./scent_1_musk.jpg" alt="Perfume Musk 머스크 대표향" />
             </div>
             <div class="scent-info">
@@ -1666,9 +1539,8 @@
       var header = document.getElementById('topHeader');
       if (!header || !slide) return;
       var mode = slide.getAttribute('data-header') || 'light';
-      header.classList.remove('theme-dark', 'theme-mocha', 'theme-hidden');
+      header.classList.remove('theme-dark', 'theme-hidden');
       if (mode === 'dark') header.classList.add('theme-dark');
-      if (mode === 'mocha') header.classList.add('theme-mocha');
       if (mode === 'hidden') header.classList.add('theme-hidden');
     }
 
