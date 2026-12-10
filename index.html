@@ -243,6 +243,13 @@
       color: #3F4D36;
     }
 
+    .hero-slogan {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #3F4D36;
+    }
+
     @keyframes heroTextRiseIn {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
@@ -668,7 +675,7 @@
     }
 
     .ph-bar-wrap {
-      padding-top: 26px;
+      padding-top: 36px;
     }
 
     .ph-bar {
@@ -1005,8 +1012,12 @@
     }
 
     /* =========================================
-       SLIDE 6: Fragrance Spectrum (Blank Open Stage for Custom Image)
+       SLIDE 5: Fragrance Spectrum (6-Column Scent Mood Gallery)
        ========================================= */
+    .slide.slide-scent {
+      padding-top: 124px;
+    }
+
     .scent-head-bar {
       display: flex;
       align-items: flex-end;
@@ -1284,7 +1295,7 @@
         <div>
           <h1 class="hero-title"><span class="brand-font" style="color: #3F4D36;">ComFull</span></h1>
           <p class="hero-lead">
-            <strong>"Fill Your Everyday"</strong><br>
+            <span class="hero-slogan">"Fill Your Everyday"</span><br>
             매일 마주하는 세정의 순간이 번거로운 루틴이 아닌,<br>
             기분 좋은 <strong>편안함·친근함·만족감</strong>으로 채워지는 퍼스널 케어 브랜드입니다.
           </p>
@@ -1456,7 +1467,7 @@
     </section>
 
     <!-- Slide 5: Fragrance Spectrum (② 신제품 공개 — 6가지 향 바운더리) -->
-    <section class="slide" data-header="light">
+    <section class="slide slide-scent" data-header="light">
       <div class="scent-head-bar">
         <div>
           <div class="eyebrow">FRAGRANCE SPECTRUM</div>
@@ -1529,7 +1540,7 @@
             <div class="scent-info">
               <span class="scent-en">Calm Herb</span>
               <span class="scent-ko">허브</span>
-              <span class="scent-notes">세이지 · 로즈마리 · 유칼립투스</span>
+              <span class="scent-notes">로즈마리 · 유칼립투스</span>
             </div>
           </div>
         </div>
