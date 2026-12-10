@@ -1082,44 +1082,42 @@
     .scent-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       padding: 0 2px;
     }
 
-    .scent-en-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
     .scent-en {
-      font-size: 1rem;
+      font-size: clamp(0.88rem, 1.05vw, 1.02rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.015em;
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
     .scent-ko {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-olive);
-      white-space: nowrap;
+      line-height: 1.25;
     }
 
     .scent-notes {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.38;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* =========================================
-       SLIDE 7: Industrial Design & Refill (Left Full-Bleed + Right Hairline List)
+       SLIDE 4: Industrial Design & Refill (Left Full-Bleed + Right Hairline List)
        ========================================= */
     .slide.slide-craft {
       padding: 68px 7.5vw 0 0;
       display: grid;
-      grid-template-columns: minmax(0, 42vw) minmax(0, 1fr);
+      grid-template-columns: minmax(0, min(42vw, 72vh)) minmax(0, 1fr);
       align-items: stretch;
     }
 
@@ -1141,214 +1139,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 58%;
       z-index: 0;
-    }
-
-    /* 방안 1·2: 클린 스튜디오 누끼 무대 */
-    .craft-stage.studio-cutout {
-      background:
-        radial-gradient(circle at 46% 36%, #FAF7F1 0%, #EFE8DC 54%, #E3D9C8 100%);
-    }
-
-    .craft-stage.studio-cutout::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 24%;
-      background: linear-gradient(180deg, rgba(196, 182, 162, 0.24) 0%, rgba(182, 166, 144, 0.14) 100%);
-      border-top: 1px solid rgba(168, 152, 130, 0.24);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .studio-product-stage {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .studio-item {
-      position: absolute;
-      bottom: 13%;
-      width: auto;
-      object-fit: contain;
-      pointer-events: none;
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease, filter 0.4s ease;
-      will-change: transform, opacity;
-    }
-
-    .studio-item.pouch {
-      height: min(62vh, 500px);
-      z-index: 1;
-      transform: translateX(-26%) translateY(-6px) scale(0.98);
-      filter: drop-shadow(0 24px 26px rgba(58, 42, 28, 0.16));
-    }
-
-    .studio-item.bottle {
-      height: min(60vh, 485px);
-      z-index: 2;
-      transform: translateX(78%) translateY(10px) scale(1);
-      filter: drop-shadow(0 26px 26px rgba(58, 42, 28, 0.22));
-    }
-
-    /* 방안 2 인터랙티브 모드 상태 */
-    .studio-product-stage[data-mode="bottle"] .studio-item.pouch {
-      opacity: 0;
-      transform: translateX(-62%) translateY(-6px) scale(0.88);
-    }
-
-    .studio-product-stage[data-mode="bottle"] .studio-item.bottle {
-      opacity: 1;
-      transform: translateX(0) translateY(4px) scale(1.06);
-    }
-
-    .studio-product-stage[data-mode="refill"] .studio-item.bottle {
-      opacity: 0;
-      transform: translateX(115%) translateY(10px) scale(0.88);
-    }
-
-    .studio-product-stage[data-mode="refill"] .studio-item.pouch {
-      opacity: 1;
-      transform: translateX(0) translateY(2px) scale(1.04);
-    }
-
-    .studio-mode-caption {
-      position: absolute;
-      bottom: 22px;
-      right: 22px;
-      z-index: 3;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid rgba(196, 184, 166, 0.7);
-      padding: 5px 13px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
-    .craft-compare-tag {
-      position: absolute;
-      left: 22px;
-      bottom: 20px;
-      z-index: 4;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      background: rgba(247, 245, 240, 0.92);
-      border: 1px solid #d5cab9;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .lineup-tag-btn {
-      appearance: none;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-olive);
-      border: 1px solid #c7d6cb;
-      background: rgba(232, 239, 234, 0.55);
-      padding: 6px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
-    }
-
-    .lineup-tag-btn:hover {
-      background: rgba(63, 77, 54, 0.14);
-      border-color: var(--accent-olive);
-    }
-
-    .lineup-tag-btn.active {
-      background: var(--accent-olive);
-      color: #F7F5F0;
-      border-color: var(--accent-olive);
-    }
-
-    .craft-placeholder-box {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 28px 32px;
-      border: 1.5px dashed rgba(74, 55, 40, 0.28);
-      border-radius: 18px;
-      background: rgba(247, 245, 240, 0.58);
-      max-width: 78%;
-    }
-
-    .craft-placeholder-box strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--accent-text);
-      margin-bottom: 8px;
-    }
-
-    .craft-placeholder-box p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .refill-set-mock {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      gap: 20px;
-    }
-
-    .pouch-mock {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .pouch-cap {
-      width: 22px;
-      height: 14px;
-      background: #4A3728;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .pouch-body {
-      width: 132px;
-      height: 230px;
-      border-radius: 18px 18px 26px 26px;
-      background: linear-gradient(145deg, #f3ede2 0%, #e1d6c5 100%);
-      border: 1.5px solid rgba(74, 55, 40, 0.24);
-      box-shadow: 0 22px 42px rgba(74, 55, 40, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-    }
-
-    .pouch-body .p-brand {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--accent-olive);
-    }
-
-    .pouch-body .p-tag {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--accent-text);
-      margin-top: 6px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.7);
     }
 
     .craft-right {
@@ -1563,7 +1355,7 @@
               </div>
               <div class="hl-copy">
                 <h3>기능·향 챙길수록 커지는 가격 부담</h3>
-                <p>세정력과 향이 좋은 제품은 비싸 매일 쓰기 부담스러운 현실</p>
+                <p>세정력과 향이 좋은 제품은 고가라 매일 쓰기 망설여지는 현실</p>
               </div>
               <span class="hl-tag">가격 부담</span>
             </div>
@@ -1612,122 +1404,10 @@
       </div>
     </section>
 
-    <!-- Slide 4-A: Design & Sustainability — 방안 1 (클린 스튜디오 세트 고정) -->
-    <section class="slide slide-craft" data-header="light">
-      <div class="craft-stage studio-cutout">
-        <div class="studio-product-stage" data-mode="set">
-          <img class="studio-item pouch" src="./refill_pouch.png" alt="ComFull 1L 스파우트 리필 파우치 (Perfume Musk)" />
-          <img class="studio-item bottle" src="./bottle_cutout.png" alt="ComFull 500ml 펌프 본품 (Perfume Musk)" />
-        </div>
-        <span class="craft-compare-tag">비교 4-A · 방안 1 (클린 스튜디오 세트 고정)</span>
-      </div>
-
-      <div class="craft-right">
-        <div>
-          <div class="eyebrow">DESIGN &amp; SUSTAINABILITY</div>
-          <h2 class="editorial-title">욕실에 놓이는 오브제,<br>마지막 한 방울까지 직관적으로</h2>
-        </div>
-        <div class="slide-body">
-          <div class="craft-list">
-            <div class="craft-row">
-              <div class="craft-num">01</div>
-              <div>
-                <h3>인체공학적 펌프형 구조</h3>
-                <p>젖은 손으로도 미끄러짐 없이 한 번에 적정량을 안정적으로 토출</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">02</div>
-              <div>
-                <h3>안정적인 원통형 바디</h3>
-                <p>욕실 선반 어디든 흔들림 없이 놓이는 군더더기 없는 미니멀 실루엣</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">03</div>
-              <div>
-                <h3>하단 반투명 잔량 확인</h3>
-                <p>용기 하단을 반투명하게 설계해 내용물이 줄어들 때 리필 시기를 바로 확인</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">04</div>
-              <div>
-                <h3>리필 시스템 &amp; 유연한 구성</h3>
-                <p>500ml 본품 단품 외에 본품 2병 분량의 1L 스파우트 리필과 실속형 세트로 반복 구매 부담을 낮춤</p>
-                <div class="lineup-tags">
-                  <span class="lineup-tag">본품 단품 500ml</span>
-                  <span class="lineup-tag">1L 리필 파우치</span>
-                  <span class="lineup-tag">본품+리필 세트</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 4-B: Design & Sustainability — 방안 2 (단품·리필·세트 클릭 전환) -->
-    <section class="slide slide-craft" data-header="light">
-      <div class="craft-stage studio-cutout">
-        <div class="studio-product-stage" id="craftInteractiveStage" data-mode="set">
-          <img class="studio-item pouch" src="./refill_pouch.png" alt="ComFull 1L 스파우트 리필 파우치 (Perfume Musk)" />
-          <img class="studio-item bottle" src="./bottle_cutout.png" alt="ComFull 500ml 펌프 본품 (Perfume Musk)" />
-        </div>
-        <span class="studio-mode-caption" id="craftModeCaption">본품 500ml + 1L 리필 세트</span>
-        <span class="craft-compare-tag">비교 4-B · 방안 2 (04번 태그 클릭 전환)</span>
-      </div>
-
-      <div class="craft-right">
-        <div>
-          <div class="eyebrow">DESIGN &amp; SUSTAINABILITY</div>
-          <h2 class="editorial-title">욕실에 놓이는 오브제,<br>마지막 한 방울까지 직관적으로</h2>
-        </div>
-        <div class="slide-body">
-          <div class="craft-list">
-            <div class="craft-row">
-              <div class="craft-num">01</div>
-              <div>
-                <h3>인체공학적 펌프형 구조</h3>
-                <p>젖은 손으로도 미끄러짐 없이 한 번에 적정량을 안정적으로 토출</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">02</div>
-              <div>
-                <h3>안정적인 원통형 바디</h3>
-                <p>욕실 선반 어디든 흔들림 없이 놓이는 군더더기 없는 미니멀 실루엣</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">03</div>
-              <div>
-                <h3>하단 반투명 잔량 확인</h3>
-                <p>용기 하단을 반투명하게 설계해 내용물이 줄어들 때 리필 시기를 바로 확인</p>
-              </div>
-            </div>
-            <div class="craft-row">
-              <div class="craft-num">04</div>
-              <div>
-                <h3>리필 시스템 &amp; 유연한 구성</h3>
-                <p>500ml 본품 단품 외에 본품 2병 분량의 1L 스파우트 리필과 실속형 세트로 반복 구매 부담을 낮춤</p>
-                <div class="lineup-tags" id="craftLineupTabs">
-                  <button type="button" class="lineup-tag-btn" data-lineup="bottle" data-caption="본품 단품 · 500ml">본품 단품 500ml</button>
-                  <button type="button" class="lineup-tag-btn" data-lineup="refill" data-caption="대용량 스파우트 리필 · 1L">1L 리필 파우치</button>
-                  <button type="button" class="lineup-tag-btn active" data-lineup="set" data-caption="본품 500ml + 1L 리필 세트">본품+리필 세트</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 4-C: Design & Sustainability — 방안 3 (스튜디오 실사 세트 화보 컷) -->
+    <!-- Slide 4: Industrial Design & Refill (② 신제품 공개 — 외형 & 리필 세트 스튜디오 컷) -->
     <section class="slide slide-craft" data-header="light">
       <div class="craft-stage">
-        <img class="full-bleed-photo" src="./refill_set_studio.jpg" alt="ComFull 500ml 본품 및 1L 스파우트 리필 세트 스튜디오 컷" style="object-position: center 58%;" />
-        <span class="craft-compare-tag">비교 4-C · 방안 3 (스튜디오 실사 세트 화보)</span>
+        <img class="full-bleed-photo" src="./refill_set_studio.jpg" alt="ComFull 500ml 본품 및 1L 스파우트 리필 세트 스튜디오 컷" />
       </div>
 
       <div class="craft-right">
@@ -1762,7 +1442,7 @@
               <div class="craft-num">04</div>
               <div>
                 <h3>리필 시스템 &amp; 유연한 구성</h3>
-                <p>500ml 본품 단품 외에 본품 2병 분량의 1L 스파우트 리필과 실속형 세트로 반복 구매 부담을 낮춤</p>
+                <p>단품(500ml) 외에도 2배 용량 1L 스파우트 리필과 실속형 세트로 반복 구매 부담을 낮춤</p>
                 <div class="lineup-tags">
                   <span class="lineup-tag">본품 단품 500ml</span>
                   <span class="lineup-tag">1L 리필 파우치</span>
@@ -1792,75 +1472,63 @@
               <img src="./scent_1_musk.jpg" alt="Perfume Musk 머스크 대표향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Perfume Musk</span>
-                <span class="scent-ko">머스크</span>
-              </div>
+              <span class="scent-en">Perfume Musk</span>
+              <span class="scent-ko">머스크 · 대표향</span>
               <span class="scent-notes">화이트 매그놀리아 · 코튼</span>
             </div>
           </div>
 
           <div class="scent-card">
             <div class="scent-photo">
-              <img src="./scent_2_floral.jpg" alt="Floral 플로럴 향" />
+              <img src="./scent_2_floral.jpg" alt="Soft Floral 플로럴 향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Floral</span>
-                <span class="scent-ko">플로럴</span>
-              </div>
+              <span class="scent-en">Soft Floral</span>
+              <span class="scent-ko">플로럴</span>
               <span class="scent-notes">피오니 · 소프트 로즈</span>
             </div>
           </div>
 
           <div class="scent-card">
             <div class="scent-photo">
-              <img src="./scent_3_fruity.jpg" alt="Fruity 프루티 향" />
+              <img src="./scent_3_fruity.jpg" alt="Fresh Fruity 프루티 향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Fruity</span>
-                <span class="scent-ko">프루티</span>
-              </div>
+              <span class="scent-en">Fresh Fruity</span>
+              <span class="scent-ko">프루티</span>
               <span class="scent-notes">유자 · 프레시 레몬</span>
             </div>
           </div>
 
           <div class="scent-card">
             <div class="scent-photo">
-              <img src="./scent_4_aqua.jpg" alt="Aqua 아쿠아 향" />
+              <img src="./scent_4_aqua.jpg" alt="Pure Aqua 아쿠아 향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Aqua</span>
-                <span class="scent-ko">아쿠아</span>
-              </div>
+              <span class="scent-en">Pure Aqua</span>
+              <span class="scent-ko">아쿠아</span>
               <span class="scent-notes">맑은 워터 · 미네랄 브리즈</span>
             </div>
           </div>
 
           <div class="scent-card">
             <div class="scent-photo">
-              <img src="./scent_5_woody.jpg" alt="Woody 우디 향" />
+              <img src="./scent_5_woody.jpg" alt="Warm Woody 우디 향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Woody</span>
-                <span class="scent-ko">우디</span>
-              </div>
+              <span class="scent-en">Warm Woody</span>
+              <span class="scent-ko">우디</span>
               <span class="scent-notes">시더우드 · 앰버 포레스트</span>
             </div>
           </div>
 
           <div class="scent-card">
             <div class="scent-photo">
-              <img src="./scent_6_herb.jpg" alt="Herb 허브 향" />
+              <img src="./scent_6_herb.jpg" alt="Calm Herb 허브 향" />
             </div>
             <div class="scent-info">
-              <div class="scent-en-row">
-                <span class="scent-en">Herb</span>
-                <span class="scent-ko">허브</span>
-              </div>
+              <span class="scent-en">Calm Herb</span>
+              <span class="scent-ko">허브</span>
               <span class="scent-notes">세이지 · 로즈마리 · 유칼립투스</span>
             </div>
           </div>
@@ -1891,7 +1559,7 @@
                 <div class="ph-pin">pH 5.5 · 건강한 두피 기준</div>
               </div>
               <div class="ph-scale-labels">
-                <span>pH 1 산성</span>
+                <span>pH 0 산성</span>
                 <span>pH 7 중성</span>
                 <span>pH 14 알칼리</span>
               </div>
@@ -1902,7 +1570,7 @@
             <div class="sp-col">
               <div class="sp-label">피부 자극 지수</div>
               <div class="sp-val">0.00</div>
-              <p class="sp-desc">인체적용시험 두피 저자극<br>비자극 판정 완료</p>
+              <p class="sp-desc">인체적용시험 완료<br>두피 비자극(0.00) 판정</p>
             </div>
             <div class="sp-col">
               <div class="sp-label">안심 세정 포뮬러</div>
@@ -2168,26 +1836,6 @@
       goToSlide(current + step);
     }
 
-    (function initCraftLineupTabs() {
-      var tabsWrap = document.getElementById('craftLineupTabs');
-      var stage = document.getElementById('craftInteractiveStage');
-      var caption = document.getElementById('craftModeCaption');
-      if (!tabsWrap || !stage) return;
-      var btns = tabsWrap.querySelectorAll('.lineup-tag-btn');
-
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].addEventListener('click', function () {
-          var mode = this.getAttribute('data-lineup') || 'set';
-          var capText = this.getAttribute('data-caption') || '';
-          stage.setAttribute('data-mode', mode);
-          if (caption && capText) caption.textContent = capText;
-          for (var j = 0; j < btns.length; j++) {
-            btns[j].classList.toggle('active', btns[j] === this);
-          }
-        });
-      }
-    })();
-
     var proofTabsController = (function initProofTabs() {
       var tabWrap = document.getElementById('proofTabs');
       var viewer = document.getElementById('proofStageViewer');
@@ -2227,7 +1875,7 @@
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       var activeSlide = document.querySelectorAll('.slide')[current];
       var isProof = activeSlide && activeSlide.classList.contains('slide-proof');
-      if (e.key === 'ArrowRight' || e.keyCode === 39) {
+      if (e.key === 'ArrowRight' || e.keyCode === 39 || e.key === ' ' || e.code === 'Space' || e.keyCode === 32) {
         e.preventDefault();
         changeSlide(1);
       } else if (e.key === 'ArrowLeft' || e.keyCode === 37) {
@@ -2239,12 +1887,9 @@
       } else if (isProof && (e.key === 'ArrowUp' || e.keyCode === 38)) {
         e.preventDefault();
         proofTabsController.step(-1);
-      } else if (e.key >= '1' && e.key <= '9') {
+      } else if (e.key >= '1' && e.key <= '8') {
         e.preventDefault();
         goToSlide(Number(e.key) - 1);
-      } else if (e.key === '0') {
-        e.preventDefault();
-        goToSlide(9);
       }
     });
   </script>
