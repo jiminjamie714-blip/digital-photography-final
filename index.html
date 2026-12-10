@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>comfull — Fill Your Everyday 신제품 쇼케이스</title>
+  <title>ComFull — Deep Scaling Perfume Shampoo Brand Keynote</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg: #F7F5F0;
+      --dark-bg: #4A3728;
+      --mocha-bg: #695344;
       --surface: #ffffff;
-      --soft: #f0ede6;
       --accent: #3d7a68;
+      --accent-olive: #3F4D36;
       --accent-text: #4A3728;
-      --accent-light: #EAE1D3;
-      --blue: #3b82f6;
+      --sage-light: #E8EFEA;
       --text: #222624;
       --muted: #66706b;
-      --border: #e5e0d8;
+      --hairline: #DDD6CA;
+      --hairline-dark: rgba(247, 245, 240, 0.18);
+      --ivory: #F7F5F0;
+      --warm-sub: #D6C9BB;
     }
 
     * {
@@ -33,19 +38,22 @@
     }
 
     .brand-font {
-      font-family: 'LeferiPointSpecial', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      font-family: 'LeferiPointSpecial', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     }
 
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       background-color: var(--bg);
       color: var(--text);
+      letter-spacing: -0.015em;
+      word-break: keep-all;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
       user-select: none;
     }
 
+    /* Adaptive Header (Light / Espresso Dark / Mocha) */
     header {
       position: fixed;
       top: 0;
@@ -57,9 +65,25 @@
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
       z-index: 200;
-      background: rgba(250, 248, 245, 0.92);
+      background: rgba(247, 245, 240, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e5e0d8;
+      transition: opacity 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+    }
+
+    header.theme-dark {
+      background: rgba(74, 55, 40, 0.9);
+      border-bottom-color: rgba(247, 245, 240, 0.16);
+    }
+
+    header.theme-mocha {
+      background: rgba(105, 83, 68, 0.9);
+      border-bottom-color: rgba(247, 245, 240, 0.18);
+    }
+
+    header.theme-hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .brand {
@@ -69,9 +93,12 @@
       font-size: 1.35rem;
       letter-spacing: -0.02em;
       color: var(--accent-text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      transition: color 0.4s ease;
+    }
+
+    header.theme-dark .brand,
+    header.theme-mocha .brand {
+      color: #EAE0CE;
     }
 
     .brand-sub {
@@ -81,6 +108,12 @@
       font-size: 0.85rem;
       color: var(--muted);
       white-space: nowrap;
+      transition: color 0.4s ease;
+    }
+
+    header.theme-dark .brand-sub,
+    header.theme-mocha .brand-sub {
+      color: rgba(234, 224, 206, 0.76);
     }
 
     .deck {
@@ -92,14 +125,14 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 92px 7vw 80px;
+      padding: 112px 7.5vw 56px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      background-color: var(--bg);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(18px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .slide.active {
@@ -108,496 +141,1631 @@
       transform: translateY(0);
     }
 
-    h1 {
-      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+    .eyebrow {
+      font-size: 0.78rem;
       font-weight: 800;
-      line-height: 1.15;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow.light {
+      color: #C9B9A6;
+    }
+
+    .editorial-title {
+      font-size: clamp(1.65rem, 2.55vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.24;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* =========================================
+       SLIDE 1: Opening Film
+       ========================================= */
+    .slide-hero {
+      padding: 96px 7.5vw 48px;
+      overflow: hidden;
+      justify-content: center;
+    }
+
+    .slide-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .slide-bg-video.is-base {
+      z-index: 0;
+      opacity: 1;
+    }
+
+    .slide-bg-video.is-incoming {
+      z-index: 1;
+    }
+
+    .slide-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(247, 245, 240, 0.88) 0%,
+        rgba(247, 245, 240, 0.68) 42%,
+        rgba(247, 245, 240, 0.16) 72%,
+        rgba(247, 245, 240, 0.04) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
     }
 
     h1.hero-title {
       font-size: clamp(calc(2.4rem + 10pt), calc(4.8vw + 10pt), calc(4.2rem + 10pt));
+      font-weight: 800;
       line-height: 1.1;
+      letter-spacing: -0.03em;
       margin-top: 24px;
       margin-bottom: 18px;
     }
 
-    h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .lead {
-      font-size: clamp(1rem, 1.3vw, 1.2rem);
-      color: var(--muted);
-      max-width: 720px;
+    .hero-lead {
+      font-size: clamp(1rem, 1.28vw, 1.18rem);
+      color: #4B5449;
+      max-width: 660px;
       line-height: 1.65;
     }
 
-    .grid-2 {
+    .hero-lead strong {
+      color: #3F4D36;
+    }
+
+    @keyframes heroTextRiseIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-hero .hero-title,
+    .slide-hero .hero-lead {
+      opacity: 0;
+      transform: translateY(24px);
+      will-change: opacity, transform;
+    }
+
+    .slide-hero.active .hero-title {
+      animation: heroTextRiseIn 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s both;
+    }
+
+    .slide-hero.active .hero-lead {
+      animation: heroTextRiseIn 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s both;
+    }
+
+    /* =========================================
+       SLIDE 2: Why Now — Market Insight (Frameless Editorial)
+       ========================================= */
+    .insight-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 48px;
+      grid-template-columns: 44fr 56fr;
+      gap: 60px;
       align-items: center;
     }
 
-    .grid-3 {
+    .insight-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .insight-statement {
+      font-size: clamp(1.9rem, 3.1vw, 3rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    .insight-statement span {
+      color: var(--accent-olive);
+    }
+
+    .insight-desc {
+      font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+      color: var(--muted);
+      line-height: 1.68;
+      max-width: 480px;
+    }
+
+    .mission-strip {
+      border-top: 1px solid var(--hairline);
+      padding-top: 20px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 28px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .grid-4 {
+    .mission-item {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-top: 28px;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: baseline;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 8px 24px rgba(34, 38, 36, 0.04);
+    .mission-item .m-key {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
     }
 
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--accent-light);
+    .mission-item .m-val {
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--accent-text);
+      line-height: 1.5;
+    }
+
+    .hairline-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hl-row {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 4px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hl-ico {
+      width: 38px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--accent);
+    }
+
+    .hl-ico svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .hl-copy h3 {
+      font-size: 1.2rem;
       font-weight: 800;
-      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 5px;
+      letter-spacing: -0.02em;
+    }
+
+    .hl-copy p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hl-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      letter-spacing: -0.01em;
+      padding: 6px 14px;
+      border: 1px solid #d5cab9;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       SLIDE 3: Hero Reveal — Deep Espresso Dark Keynote
+       ========================================= */
+    .slide.slide-reveal {
+      padding: 68px 7.5vw 0 0;
+      background: #221A14;
+      color: var(--ivory);
+      display: grid;
+      grid-template-columns: minmax(0, min(42vw, 68vh)) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .reveal-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reveal-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.58) 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 72%, rgba(0, 0, 0, 0.58) 86%, transparent 100%);
+    }
+
+    .stage-note {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 4;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px dashed #c4b8a6;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .stage-note.dark {
+      color: var(--ivory);
+      background: rgba(47, 35, 26, 0.65);
+      border-color: rgba(247, 245, 240, 0.35);
+    }
+
+    .reveal-right {
+      padding: 56px 0 56px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .reveal-title-head {
+      margin-top: -40px;
       margin-bottom: 14px;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      background: #F3E7D7;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .demo-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 20px;
-    }
-
-    .demo-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-    }
-
-    .demo-panel h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .stain-stage {
-      margin: 14px 0;
-      height: 135px;
-      border-radius: 18px;
-      background: #f6f7f9;
-      border: 1px dashed #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.5s ease;
-    }
-
-    .stain-blob {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #d4b483;
-      filter: blur(6px);
-      opacity: 0.85;
-      transition: all 0.6s ease;
-    }
-
-    .stain-stage.cleaned {
-      background: #eef8ff;
-      border-color: #93c5fd;
-    }
-
-    .stain-stage.cleaned .stain-blob {
-      transform: scale(0.1);
-      opacity: 0;
-    }
-
-    .stain-status {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .demo-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover, .chip-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .scent-preview {
-      margin-top: 14px;
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--accent-light);
-      min-height: 135px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .scent-title {
-      font-size: 1.1rem;
+    .reveal-product-name {
+      font-size: clamp(2.4rem, 4.2vw, 3.8rem);
       font-weight: 800;
-      margin-bottom: 6px;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: #EDE4D5;
     }
 
-    .scent-notes {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-text);
+    .reveal-ko-name {
+      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+      font-weight: 600;
+      color: var(--warm-sub);
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    .reveal-copy {
+      font-size: clamp(1rem, 1.2vw, 1.15rem);
+      color: rgba(237, 228, 213, 0.8);
+      line-height: 1.65;
+      max-width: 560px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline-dark);
+      padding-top: 28px;
+      margin-top: 8px;
+    }
+
+    .metric-col {
+      padding-right: 24px;
+    }
+
+    .metric-col + .metric-col {
+      padding-left: 28px;
+      border-left: 1px solid var(--hairline-dark);
+    }
+
+    .metric-val {
+      font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #EAE1D3;
+      line-height: 1.05;
       margin-bottom: 8px;
     }
 
-    .scent-desc {
-      font-size: 0.9rem;
-      line-height: 1.55;
+    .metric-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #EDE4D5;
+      margin-bottom: 3px;
     }
 
-    footer {
-      position: fixed;
-      bottom: 0;
+    .metric-sub {
+      font-size: 0.82rem;
+      color: rgba(237, 228, 213, 0.64);
+    }
+
+    /* Bottle Placeholder Mock */
+    .bottle-mock {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pump-head {
+      width: 68px;
+      height: 14px;
+      background: #231912;
+      border-radius: 6px 10px 4px 4px;
+      transform: translateX(12px);
+    }
+
+    .pump-neck {
+      width: 26px;
+      height: 22px;
+      background: #4A3728;
+    }
+
+    .pump-collar {
+      width: 48px;
+      height: 16px;
+      background: #231912;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .bottle-cylinder {
+      position: relative;
+      width: 148px;
+      height: 290px;
+      border-radius: 26px 26px 18px 18px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.92), rgba(247,242,235,0.82), rgba(232,223,210,0.9));
+      border: 1px solid rgba(74, 55, 40, 0.25);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.26);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottle-label-band {
+      position: absolute;
       left: 0;
       right: 0;
-      height: 64px;
-      padding: 0 40px;
+      top: 18%;
+      height: 54%;
+      background: #231B15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .bottle-label-band .b-top {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: #C9B9A6;
+      margin-bottom: 4px;
+    }
+
+    .bottle-label-band .b-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #F7F5F0;
+    }
+
+    .bottle-label-band .b-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: rgba(247, 245, 240, 0.72);
+      margin-top: 4px;
+    }
+
+    .bottle-bottom-clear {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      background: linear-gradient(180deg, rgba(235, 224, 206, 0.48), rgba(214, 198, 174, 0.72));
+      border-top: 1px dashed rgba(74, 55, 40, 0.35);
+    }
+
+    /* =========================================
+       SLIDE 4: Formula & Safety (Hairline Science + Right Full-Bleed Metaphor)
+       ========================================= */
+    .slide.slide-science {
+      padding: 68px 0 0 7.5vw;
+      display: grid;
+      grid-template-columns: minmax(0, 56vw) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .science-left {
+      padding: 56px 52px 52px 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .science-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 34px;
+    }
+
+    .ph-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ph-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ph-big {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .ph-big .ph-num {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 800;
+      color: var(--accent-olive);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .ph-big .ph-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .ph-note {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .ph-bar-wrap {
+      padding-top: 26px;
+    }
+
+    .ph-bar {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e07a5f 0%, #f2cc8f 28%, #81b29a 42%, #52b788 55%, #4ea8de 76%, #6c63ff 100%);
+      margin-bottom: 8px;
+    }
+
+    .ph-pin {
+      position: absolute;
+      left: 39.3%;
+      top: -28px;
+      transform: translateX(-50%);
+      background: var(--accent-olive);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ph-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid var(--accent-olive);
+    }
+
+    .ph-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .science-pillars {
+      border-top: 1px solid var(--hairline);
+      padding-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .sp-col + .sp-col {
+      padding-left: 24px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .sp-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sp-val {
+      font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+      font-weight: 800;
+      color: var(--accent-text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .sp-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .metaphor-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 26% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(circle at 76% 64%, rgba(61, 122, 104, 0.24) 0%, rgba(61, 122, 104, 0) 48%),
+        linear-gradient(155deg, #e7efe9 0%, #f1e8da 55%, #d9e5dc 100%);
+      border-left: 1px solid var(--hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .metaphor-panel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .metaphor-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 20px 68px;
+    }
+
+    .droplet-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(168, 198, 182, 0.55));
+      border: 1.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 12px 24px rgba(63, 77, 54, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .metaphor-center strong {
+      font-size: 0.94rem;
+      color: var(--accent-olive);
+      margin-bottom: 4px;
+    }
+
+    .metaphor-center span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .metaphor-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(42, 54, 39, 0.82);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* =========================================
+       SLIDE 7: Visual Proof — Deep Espresso (#2F231A) Frameless 3-Col B/A
+       ========================================= */
+    .slide.slide-proof {
+      padding: 128px 7.5vw 52px;
+      background: radial-gradient(circle at 50% 42%, #413023 0%, #33261C 70%);
+      color: var(--ivory);
+    }
+
+    .proof-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .proof-head .editorial-title {
+      color: #EDE4D5;
+    }
+
+    .proof-head.left {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    /* 좌측 3개 항목 탭 + 우측 대형 16:9 뷰어 */
+    .proof-a-layout {
+      display: grid;
+      grid-template-columns: minmax(270px, 33%) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .proof-tabs {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .proof-tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline-dark);
+      padding: 24px 18px 24px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      position: relative;
+      opacity: 0.56;
+      transition: opacity 0.25s ease, background 0.25s ease;
+      font-family: inherit;
+    }
+
+    .proof-tab-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 999px;
+      background: transparent;
+      transition: background 0.25s ease;
+    }
+
+    .proof-tab-btn:hover {
+      opacity: 0.86;
+      background: rgba(234, 224, 206, 0.04);
+    }
+
+    .proof-tab-btn.active {
+      opacity: 1;
+      background: rgba(234, 224, 206, 0.08);
+    }
+
+    .proof-tab-btn.active::before {
+      background: #EAE0CE;
+    }
+
+    .proof-tab-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #C9B9A6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-tab-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #EDE4D5;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .proof-tab-desc {
+      font-size: 0.92rem;
+      color: rgba(237, 228, 213, 0.78);
+      line-height: 1.48;
+    }
+
+    .proof-stage-viewer {
+      position: relative;
+      width: 100%;
+      max-height: 62vh;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 224, 206, 0.18);
+      box-shadow: 0 24px 52px rgba(10, 6, 4, 0.4);
+      background: #2a1f17;
+    }
+
+    .proof-stage-viewer img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .proof-stage-viewer img.active {
+      opacity: 1;
+    }
+
+    .proof-stage-viewer .ba-pill {
+      position: absolute;
+      top: 16px;
+      z-index: 2;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 5px 13px;
+      border-radius: 999px;
+      color: #fff;
+      line-height: 1.2;
+      backdrop-filter: blur(4px);
+    }
+
+    .proof-stage-viewer .ba-pill.before {
+      left: 16px;
+      background: rgba(51, 38, 28, 0.7);
+    }
+
+    .proof-stage-viewer .ba-pill.after {
+      right: 16px;
+      background: rgba(61, 122, 104, 0.7);
+    }
+
+    .slide-footnote {
+      position: absolute;
+      right: 28px;
+      bottom: 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #C2B5AA;
+    }
+
+    /* =========================================
+       SLIDE 6: Fragrance Spectrum (Blank Open Stage for Custom Image)
+       ========================================= */
+    .scent-head-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .scent-meta-line {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-olive);
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       SLIDE 7: Industrial Design & Refill (Left Full-Bleed + Right Hairline List)
+       ========================================= */
+    .slide.slide-craft {
+      padding: 68px 7.5vw 0 0;
+      display: grid;
+      grid-template-columns: minmax(0, 42vw) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .craft-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(160deg, #efe7d9 0%, #e5ede8 100%);
+      border-right: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 200;
-      background: rgba(250, 248, 245, 0.92);
     }
 
-    .progress-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      height: 4px;
-      background: var(--accent);
-      transition: width 0.35s ease;
-      z-index: 210;
+    .craft-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
     }
 
-    .dots {
+    .refill-set-mock {
+      position: relative;
+      z-index: 1;
       display: flex;
-      gap: 8px;
+      align-items: flex-end;
+      gap: 20px;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #d5cfc5;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
+    .pouch-mock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .dot.active {
-      width: 28px;
-      border-radius: 999px;
-      background: var(--accent);
+    .pouch-cap {
+      width: 22px;
+      height: 14px;
+      background: #4A3728;
+      border-radius: 4px 4px 0 0;
     }
 
-    .nav-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
+    .pouch-body {
+      width: 132px;
+      height: 230px;
+      border-radius: 18px 18px 26px 26px;
+      background: linear-gradient(145deg, #f3ede2 0%, #e1d6c5 100%);
+      border: 1.5px solid rgba(74, 55, 40, 0.24);
+      box-shadow: 0 22px 42px rgba(74, 55, 40, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .pouch-body .p-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-olive);
+    }
+
+    .pouch-body .p-tag {
+      font-size: 0.62rem;
       font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-text);
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
     }
 
-    .nav-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+    .craft-right {
+      padding: 56px 0 52px 56px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .craft-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+      margin-top: 12px;
+    }
+
+    .craft-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: baseline;
+      gap: 18px;
+      padding: 20px 2px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .craft-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .craft-row h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+      letter-spacing: -0.02em;
+    }
+
+    .craft-row p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .lineup-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lineup-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-olive);
+      border: 1px solid #c7d6cb;
+      background: rgba(232, 239, 234, 0.55);
+      padding: 5px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       SLIDE 8: Brand Closing Manifesto (Deep Espresso Keynote Ending)
+       ========================================= */
+    .slide.slide-closing {
+      padding: 68px 7.5vw 48px;
+      background: radial-gradient(circle at 50% 48%, #413023 0%, #33261C 68%);
+      color: var(--ivory);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .closing-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 760px;
+    }
+
+    .closing-pillars {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #C9B9A6;
+      text-transform: uppercase;
+    }
+
+    .closing-brand {
+      font-size: clamp(3.6rem, 7vw, 6.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #EAE0CE;
+      line-height: 1.05;
+    }
+
+    .closing-slogan {
+      font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #D9CCB9;
+    }
+
+    .closing-divider {
+      width: 52px;
+      height: 1px;
+      background: rgba(234, 224, 206, 0.34);
+      margin: 8px 0;
+    }
+
+    .closing-manifesto {
+      font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+      font-weight: 600;
+      color: rgba(237, 228, 213, 0.88);
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <header id="topHeader">
     <div class="brand brand-font">ComFull</div>
     <div class="brand-sub">Fill Your Everyday</div>
   </header>
 
   <main class="deck">
-    <!-- Slide 1 -->
-    <section class="slide active" data-part="0">
-      <div class="grid-2">
+    <!-- Slide 1: Opening Film -->
+    <section class="slide slide-hero active" data-header="light">
+      <video class="slide-bg-video is-base" data-role="videoA" autoplay muted playsinline preload="auto" aria-hidden="true">
+        <source src="./영상시안3_clean.mp4" type="video/mp4" />
+      </video>
+      <video class="slide-bg-video is-incoming" data-role="videoB" muted playsinline preload="auto" aria-hidden="true">
+        <source src="./영상시안3_clean.mp4" type="video/mp4" />
+      </video>
+      <div class="slide-bg-overlay" aria-hidden="true"></div>
+      <div class="hero-grid">
         <div>
-          <h1 class="hero-title"><span class="brand-font" style="color: var(--accent-text);">ComFull</span></h1>
-          <p class="lead">
+          <h1 class="hero-title"><span class="brand-font" style="color: #3F4D36;">ComFull</span></h1>
+          <p class="hero-lead">
             <strong>"Fill Your Everyday"</strong><br>
-            매일 마주하는 세탁과 세정의 순간이 번거로운 노동이 아닌,
-            기분 좋은 <strong>편안함·친근함·만족감</strong>으로 채워지도록 설계한 데일리 홈케어 브랜드입니다.
+            매일 마주하는 세정의 순간이 번거로운 루틴이 아닌,<br>
+            기분 좋은 <strong>편안함·친근함·만족감</strong>으로 채워지는 퍼스널 케어 브랜드입니다.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Slide 2 -->
-    <section class="slide" data-part="0">
-      <h2>누구의 일상을 어떻게 채울 것인가?</h2>
-      <p class="lead">거품을 뺀 합리적인 가격과 직관적인 사용감으로 세대를 아우르는 데일리 솔루션을 제안합니다.</p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="tag">CORE TARGET 01</span>
-          <h3>가성비 중시 2030 1인 가구</h3>
-          <p>자취방에서도 부담 없이 쓸 수 있는 합리적 가격과, 공간에 두어도 예쁜 친근하고 감각적인 패키지를 원합니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag">CORE TARGET 02</span>
-          <h3>실속파 주부 &amp; 패밀리</h3>
-          <p>매일 쓰는 생활용품인 만큼 대용량 리필 옵션과 확실한 세척력, 온 가족이 편안하게 맡을 수 있는 향을 중시합니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag">SPECIAL TARGET 03</span>
-          <h3>활동량 많은 10대 청소년</h3>
-          <p>체육 활동 후 땀 냄새, 교복 얼룩, 스니커즈 오염 등 일상 속 강한 오염을 빠르고 깔끔하게 해결할 세정력이 필요합니다.</p>
+    <!-- Slide 2: Why Now — Market Insight -->
+    <section class="slide" data-header="light">
+      <div class="slide-body">
+        <div class="insight-grid">
+          <div class="insight-left">
+            <div>
+              <div class="eyebrow">WHY COMFULL · MARKET INSIGHT</div>
+              <h2 class="insight-statement">개운하면 자극적이고,<br>향기로우면 <span>비쌌습니다.</span></h2>
+            </div>
+            <p class="insight-desc">
+              매일 쓰는 샴푸에서 세정력·잔향·가격 중 하나는 늘 타협해야 했던 일상에서 ComFull은 시작되었습니다.
+            </p>
+            <div class="mission-strip">
+              <div class="mission-item">
+                <span class="m-key">TARGET</span>
+                <span class="m-val">개운한 두피 세정과 은은한 잔향, 실속 있는 가성비를 찾는 2030 데일리 유저</span>
+              </div>
+              <div class="mission-item">
+                <span class="m-key">MISSION</span>
+                <span class="m-val">부담 없는 가격 · 12시간 편안한 잔향 · 확실한 모공 세정으로 매일을 채우는 것</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hairline-list">
+            <div class="hl-row">
+              <div class="hl-ico">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M10.5 3.2C10.5 3.2 5 9.8 5 13.8a5.5 5.5 0 0 0 11 0c0-4-5.5-10.6-5.5-10.6Z"/>
+                  <path d="M18.2 11.5c0 0-2.6 3.1-2.6 5a2.6 2.6 0 0 0 5.2 0c0-1.9-2.6-5-2.6-5Z" opacity="0.72"/>
+                </svg>
+              </div>
+              <div class="hl-copy">
+                <h3>오후 두피 유분 &amp; 정수리 냄새</h3>
+                <p>아침에 감아도 금세 기름지고 찝찝해지는 두피 컨디션</p>
+              </div>
+              <span class="hl-tag">세정력 한계</span>
+            </div>
+
+            <div class="hl-row">
+              <div class="hl-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="currentColor" fill-opacity="0.18"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+              </div>
+              <div class="hl-copy">
+                <h3>부담스러운 향수 vs 짧은 샴푸 잔향</h3>
+                <p>자연스러운 살냄새를 원하지만 금방 날아가는 기존 세정제 향</p>
+              </div>
+              <span class="hl-tag">잔향 지속력</span>
+            </div>
+
+            <div class="hl-row">
+              <div class="hl-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/>
+                  <path d="M7.8 9.2 9.7 15l2.3-4.6L14.3 15l1.9-5.8"/>
+                  <line x1="7.5" y1="12" x2="16.5" y2="12"/>
+                </svg>
+              </div>
+              <div class="hl-copy">
+                <h3>기능·향 챙길수록 커지는 가격 부담</h3>
+                <p>세정력과 향이 좋은 제품은 비싸 매일 쓰기 부담스러운 현실</p>
+              </div>
+              <span class="hl-tag">가격 부담</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 3 -->
-    <section class="slide" data-part="0">
-      <h2>comfull이 약속하는 세 가지 감각</h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">01</div>
-          <h3>편안함 (Comfort)</h3>
-          <p>자극적인 화학 향 대신, 일상 공간에 자연스럽게 스며드는 깔끔하고 청량한 향기 밸런스를 구현했습니다.</p>
+    <!-- Slide 3: Hero Reveal — Official Product Launch (Deep Espresso Dark) -->
+    <section class="slide slide-reveal" data-header="dark">
+      <div class="reveal-stage">
+        <img src="./product_hero_frosted30.jpg" alt="ComFull Deep Scaling Perfume Shampoo 500ml 본품 (Perfume Musk)" />
+      </div>
+
+      <div class="reveal-right">
+        <div class="reveal-title-head">
+          <div class="eyebrow light">NEW LAUNCH · SIGNATURE LINE</div>
+          <h2 class="reveal-product-name">Deep Scaling<br>Perfume Shampoo</h2>
         </div>
-        <div class="card">
-          <div class="card-icon">02</div>
-          <h3>친근함 (Friendliness)</h3>
-          <p>어려운 성분 용어 대신 누구나 직관적으로 고를 수 있는 향기 라인업과 리필 파우치 시스템을 갖췄습니다.</p>
+
+        <div class="reveal-sub-group">
+          <p class="reveal-ko-name">컴풀 딥 스케일링 퍼퓸 샴푸 · 500ml (Perfume Musk)</p>
+          <p class="reveal-copy">
+            욕실의 일상을 바꾸는 컴풀의 첫 시그니처.<br>
+            두피 모공 세정과 탈모 완화 케어, 은은한 퍼퓸 잔향으로 하루를 채웁니다.
+          </p>
         </div>
-        <div class="card">
-          <div class="card-icon">03</div>
-          <h3>만족감 (Satisfaction)</h3>
-          <p>"이 가격에 이 정도 세정력?"이라는 확신을 주는 고농축 포뮬러로 사용 직후의 체감 만족도를 극대화합니다.</p>
+
+        <div class="hero-metrics">
+          <div class="metric-col">
+            <div class="metric-val">2.5%</div>
+            <div class="metric-label">고부향률 조향</div>
+            <div class="metric-sub">6가지 시그니처 향</div>
+          </div>
+          <div class="metric-col">
+            <div class="metric-val">12H</div>
+            <div class="metric-label">잔향 지속시간</div>
+            <div class="metric-sub">세정 후 하루 종일 유지</div>
+          </div>
+          <div class="metric-col">
+            <div class="metric-val">0.00</div>
+            <div class="metric-label">피부 자극 지수</div>
+            <div class="metric-sub">약산성 pH 5.5 비자극</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 4 -->
-    <section class="slide" data-part="1">
-      <div class="grid-2">
+    <!-- Slide 4: Industrial Design & Refill (② 신제품 공개 — 외형 & 리필 세트 컷) -->
+    <section class="slide slide-craft" data-header="light">
+      <div class="craft-stage">
+        <span class="stage-note">본품 + 리필 세트 컷 영역 (좌측 풀블리드)</span>
+        <div class="refill-set-mock">
+          <div class="bottle-mock">
+            <div class="pump-head"></div>
+            <div class="pump-neck"></div>
+            <div class="pump-collar"></div>
+            <div class="bottle-cylinder">
+              <div class="bottle-label-band">
+                <div class="b-top">DEEP SCALING</div>
+                <div class="b-name brand-font">ComFull</div>
+                <div class="b-sub">PERFUME SHAMPOO</div>
+              </div>
+              <div class="bottle-bottom-clear"></div>
+            </div>
+          </div>
+          <div class="pouch-mock">
+            <div class="pouch-cap"></div>
+            <div class="pouch-body">
+              <div class="p-brand brand-font">ComFull</div>
+              <div class="p-tag">REFILL 1L</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="craft-right">
         <div>
-          <h1>comfull<br>클린 &amp; 프레시 멀티 워시</h1>
-          <p class="lead">
-            교복 찌든 때부터 데일리 의류·생활 오염까지 한 번에 해결하는 고효율 세정 포뮬러.
-            본품 용기 하나로 원하는 향기의 리필 파우치를 자유롭게 채워 쓰는 <strong>comfull의 첫 시그니처 라인업</strong>입니다.
-          </p>
+          <div class="eyebrow">DESIGN &amp; SUSTAINABILITY</div>
+          <h2 class="editorial-title">욕실에 놓이는 오브제,<br>마지막 한 방울까지 직관적으로</h2>
         </div>
-        <div class="card" style="padding: 34px;">
-          <span class="tag">LAUNCH POINT</span>
-          <h3 style="font-size: 1.45rem; margin-bottom: 16px;">하나의 보틀, 무한한 리필</h3>
-          <p style="margin-bottom: 12px;">• <strong>본품 1L 보틀:</strong> ₩8,900 (초기 구매 부담 최소화)</p>
-          <p style="margin-bottom: 12px;">• <strong>리필 1.5L 파우치:</strong> ₩6,900 (본품 대비 45% 절감)</p>
-          <p>• <strong>사용 횟수:</strong> 1회 15ml 초고농축 기준 최대 100회 사용</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 5 -->
-    <section class="slide" data-part="1">
-      <h2>가격은 가볍게, 성능과 선택지는 꽉 채웠습니다</h2>
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>강력한 세정력</h3>
-          <p>7중 복합 효소 포뮬러가 청소년 교복 땀 얼룩, 음식물 오염, 생활 찌든 때를 찬물에서도 빠르게 분해합니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🌿</div>
-          <h3>다양한 향기 바운더리</h3>
-          <p>호불호 없는 비누·코튼 계열부터 숲속 허브, 시트러스 소다까지 깔끔하고 청량한 4가지 향을 제공합니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">♻️</div>
-          <h3>리필 가능 옵션</h3>
-          <p>다 쓴 뒤 용기를 버리지 않고 대용량 스파우트 리필팩으로 간편하게 충전해 플라스틱과 비용을 동시에 줄입니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">💰</div>
-          <h3>압도적 가성비</h3>
-          <p>불필요한 마케팅·패키징 비용을 줄여 1회 세탁 비용 약 69원대의 합리적인 데일리 가격을 실현했습니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 6 -->
-    <section class="slide" data-part="2">
-      <h2>직접 확인하는 comfull 시연</h2>
-      <p class="lead">버튼을 클릭해 오염 유형별 세정 테스트와 4가지 청량 향기 바운더리를 시연해 보세요.</p>
-
-      <div class="demo-box">
-        <div class="demo-panel">
-          <h3>① 고농축 효소 세정력 시연</h3>
-          <p style="font-size: 0.86rem; color: var(--muted);">오염 종류를 선택한 뒤 '세정 실행'을 눌러보세요.</p>
-          <div class="stain-stage" id="stainStage">
-            <div class="stain-blob" id="stainBlob"></div>
-            <div class="stain-status" id="stainStatus">오염 상태: 교복 땀·피지 찌든 때 (세정 전)</div>
-          </div>
-          <div class="demo-controls">
-            <button type="button" class="chip-btn active" onclick="setStain('sweat', this)">교복 땀·피지</button>
-            <button type="button" class="chip-btn" onclick="setStain('coffee', this)">커피·음료 얼룩</button>
-            <button type="button" class="chip-btn" onclick="setStain('mud', this)">운동화·흙먼지</button>
-            <button type="button" class="chip-btn" style="background: var(--blue); color: #fff; border-color: var(--blue);" onclick="runClean()">✨ comfull 세정 실행</button>
-          </div>
-        </div>
-
-        <div class="demo-panel">
-          <h3>② 4가지 청량 향기 바운더리 (리필 선택)</h3>
-          <p style="font-size: 0.86rem; color: var(--muted);">취향과 공간에 맞는 리필 향기를 선택해 보세요.</p>
-          <div class="scent-preview" id="scentPreview">
-            <div class="scent-notes" id="scentNotes">TOP: 화이트 코튼 · HEART: 맑은 비누거품 · BASE: 머스크</div>
-            <div class="scent-title" id="scentTitle">01. Pure Soap Breeze (퓨어 솝 브리즈)</div>
-            <div class="scent-desc" id="scentDesc">방금 샤워하고 나온 듯 깨끗하고 포근한 비누 향. 2030 자취생과 주부 모두에게 가장 사랑받는 시그니처 향입니다.</div>
-          </div>
-          <div class="demo-controls" style="margin-top: 12px;">
-            <button type="button" class="chip-btn active" onclick="setScent(0, this)">퓨어 솝</button>
-            <button type="button" class="chip-btn" onclick="setScent(1, this)">그린 시트러스</button>
-            <button type="button" class="chip-btn" onclick="setScent(2, this)">포레스트 듀</button>
-            <button type="button" class="chip-btn" onclick="setScent(3, this)">아쿠아 민트</button>
+        <div class="slide-body">
+          <div class="craft-list">
+            <div class="craft-row">
+              <div class="craft-num">01</div>
+              <div>
+                <h3>인체공학적 펌프형 구조</h3>
+                <p>젖은 손으로도 미끄러짐 없이 한 번에 적정량을 안정적으로 토출</p>
+              </div>
+            </div>
+            <div class="craft-row">
+              <div class="craft-num">02</div>
+              <div>
+                <h3>안정적인 원통형 바디</h3>
+                <p>욕실 선반 어디든 흔들림 없이 놓이는 군더더기 없는 미니멀 실루엣</p>
+              </div>
+            </div>
+            <div class="craft-row">
+              <div class="craft-num">03</div>
+              <div>
+                <h3>하단 반투명 잔량 확인</h3>
+                <p>용기 하단을 반투명하게 설계해 내용물이 줄어들 때 리필 시기를 바로 확인</p>
+              </div>
+            </div>
+            <div class="craft-row">
+              <div class="craft-num">04</div>
+              <div>
+                <h3>리필 시스템 &amp; 유연한 구성</h3>
+                <p>500ml 본품 단품 외에 대용량 1L 스파우트 리필과 실속형 본품+리필 세트를 별도 운영</p>
+                <div class="lineup-tags">
+                  <span class="lineup-tag">본품 단품 500ml</span>
+                  <span class="lineup-tag">1L 리필 파우치</span>
+                  <span class="lineup-tag">본품+리필 세트</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 7 -->
-    <section class="slide" data-part="2">
-      <h1>매일의 작은 만족이 모여<br>완벽한 하루를 채웁니다.</h1>
-      <div class="grid-3" style="margin-bottom: 28px;">
-        <div class="card">
-          <span class="tag">CLEANING</span>
-          <h3>청소년부터 주부까지</h3>
-          <p>강한 오염도 한 번에 지우는 확실한 세정력으로 빨래 스트레스를 줄입니다.</p>
+    <!-- Slide 5: Fragrance Spectrum (② 신제품 공개 — 6가지 향 바운더리) -->
+    <section class="slide" data-header="light">
+      <div class="scent-head-bar">
+        <div>
+          <div class="eyebrow">FRAGRANCE SPECTRUM</div>
+          <h2 class="editorial-title">Six Signatures : 일상을 채우는 6가지 향기</h2>
         </div>
-        <div class="card">
-          <span class="tag">FRAGRANCE</span>
-          <h3>4가지 깔끔·청량 향기</h3>
-          <p>질리지 않는 산뜻한 향기 스펙트럼으로 기분 좋은 잔향을 남깁니다.</p>
+        <div class="scent-meta-line">고부향률 2.5% · 12시간 롱래스팅 잔향</div>
+      </div>
+      <div class="slide-body"></div>
+    </section>
+
+    <!-- Slide 6: Formula & Safety (③ 제품 시연 A — 안전성 + 감각적 메타포) -->
+    <section class="slide slide-science" data-header="light">
+      <div class="science-left">
+        <div>
+          <div class="eyebrow">FORMULA &amp; SAFETY · DEMO A</div>
+          <h2 class="editorial-title">두피엔 순하게, 매일의 세정은 안심할 수 있게</h2>
         </div>
-        <div class="card">
-          <span class="tag">REFILL &amp; VALUE</span>
-          <h3>리필로 완성하는 가성비</h3>
-          <p>합리적인 리필 파우치 시스템으로 지갑과 환경을 동시에 지킵니다.</p>
+
+        <div class="science-content">
+          <div class="ph-section">
+            <div class="ph-header-row">
+              <div class="ph-big">
+                <span class="ph-num">pH 5.5</span>
+                <span class="ph-title">두피 친화 약산성 밸런스</span>
+              </div>
+              <span class="ph-note">건강한 두피 유수분 보호 포뮬러</span>
+            </div>
+            <div class="ph-bar-wrap">
+              <div class="ph-bar">
+                <div class="ph-pin">pH 5.5</div>
+              </div>
+              <div class="ph-scale-labels">
+                <span>pH 1 산성</span>
+                <span style="color: var(--accent-olive); font-weight: 800;">건강한 두피 기준</span>
+                <span>pH 7 중성</span>
+                <span>pH 14 알칼리</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="science-pillars">
+            <div class="sp-col">
+              <div class="sp-label">피부 자극 지수</div>
+              <div class="sp-val">0.00</div>
+              <p class="sp-desc">인체적용시험 두피 저자극<br>비자극 판정 완료</p>
+            </div>
+            <div class="sp-col">
+              <div class="sp-label">안심 세정 포뮬러</div>
+              <div class="sp-val">식물 유래</div>
+              <p class="sp-desc">설페이트 · 실리콘 무첨가<br>코코넛 유래 계면활성제</p>
+            </div>
+            <div class="sp-col">
+              <div class="sp-label">탈모 증상 완화</div>
+              <div class="sp-val">기능성 3종</div>
+              <p class="sp-desc">살리실산 · 덱스판테놀 · 멘톨<br>두피 장벽 강화 및 탈모 완화</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <p style="font-weight: 700; color: var(--accent-text); font-size: 1.1rem;">comfull — Fill Your Everyday | Q&amp;A</p>
-        <button type="button" class="nav-btn" onclick="goToSlide(0)">처음 슬라이드로 돌아가기 ↺</button>
+
+      <div class="metaphor-panel">
+        <img src="./metaphor_formula.jpg" alt="약산성 식물 유래 수분 밸런스 메타포 이미지" />
+        <div class="metaphor-bar">pH 5.5 약산성 밸런스 · 식물 유래 저자극 포뮬러</div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Clinical Visual Proof (③ 제품 시연 B — 좌측 3개 항목 탭 + 우측 대형 16:9 비교 뷰어) -->
+    <section class="slide slide-proof" data-header="dark">
+      <div class="proof-head left">
+        <div class="eyebrow light">VISUAL PROOF · DEMO B</div>
+        <h2 class="editorial-title">눈으로 확인하는 딥 스케일링 &amp; 두피 케어 효과</h2>
+      </div>
+      <div class="slide-body">
+        <div class="proof-a-layout">
+          <div class="proof-tabs" id="proofTabs">
+            <button type="button" class="proof-tab-btn active" data-proof="cleansing">
+              <span class="proof-tab-num">01</span>
+              <div>
+                <div class="proof-tab-title">세정력</div>
+                <div class="proof-tab-desc">유분으로 뭉친 모발을 보송하고 산뜻하게 세정</div>
+              </div>
+            </button>
+            <button type="button" class="proof-tab-btn" data-proof="hairloss">
+              <span class="proof-tab-num">02</span>
+              <div>
+                <div class="proof-tab-title">탈모 완화</div>
+                <div class="proof-tab-desc">두피 환경 개선 및 모발 탈락 완화</div>
+              </div>
+            </button>
+            <button type="button" class="proof-tab-btn" data-proof="volume">
+              <span class="proof-tab-num">03</span>
+              <div>
+                <div class="proof-tab-title">볼륨감 개선</div>
+                <div class="proof-tab-desc">유분 제거 후 살아나는 뿌리 볼륨감</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="proof-stage-viewer" id="proofStageViewer">
+            <span class="ba-pill before">BEFORE</span>
+            <span class="ba-pill after">AFTER</span>
+            <img src="./proof_cleansing.jpg" alt="세정력 Before &amp; After" data-proof-img="cleansing" class="active" />
+            <img src="./proof_hairloss.jpg" alt="탈모 완화 Before &amp; After" data-proof-img="hairloss" />
+            <img src="./proof_volume.jpg" alt="볼륨감 개선 Before &amp; After" data-proof-img="volume" />
+          </div>
+        </div>
+      </div>
+      <p class="slide-footnote">이해를 돕기 위해 연출된 AI 이미지입니다.</p>
+    </section>
+
+    <!-- Slide 8: Brand Closing Manifesto (Deep Espresso Keynote Ending, Header Hidden) -->
+    <section class="slide slide-closing" data-header="hidden">
+      <div class="closing-wrap">
+        <div class="closing-pillars">COMFORT &nbsp;·&nbsp; FRIENDLINESS &nbsp;·&nbsp; SATISFACTION</div>
+        <div class="closing-brand brand-font">ComFull</div>
+        <div class="closing-slogan">Fill Your Everyday</div>
+        <div class="closing-divider"></div>
+        <p class="closing-manifesto">매일의 작은 만족이 모여, 완벽한 하루를 채웁니다.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="dots" id="dots">
-      <button type="button" class="dot active" onclick="goToSlide(0)"></button>
-      <button type="button" class="dot" onclick="goToSlide(1)"></button>
-      <button type="button" class="dot" onclick="goToSlide(2)"></button>
-      <button type="button" class="dot" onclick="goToSlide(3)"></button>
-      <button type="button" class="dot" onclick="goToSlide(4)"></button>
-      <button type="button" class="dot" onclick="goToSlide(5)"></button>
-      <button type="button" class="dot" onclick="goToSlide(6)"></button>
-    </div>
-  </footer>
-
-  <div class="progress-bar" id="progress" style="width: 14.28%;"></div>
-
   <script>
     var current = 0;
 
+    function syncHeaderTheme(slide) {
+      var header = document.getElementById('topHeader');
+      if (!header || !slide) return;
+      var mode = slide.getAttribute('data-header') || 'light';
+      header.classList.remove('theme-dark', 'theme-mocha', 'theme-hidden');
+      if (mode === 'dark') header.classList.add('theme-dark');
+      if (mode === 'mocha') header.classList.add('theme-mocha');
+      if (mode === 'hidden') header.classList.add('theme-hidden');
+    }
+
     function goToSlide(index) {
       var slides = document.querySelectorAll('.slide');
-      var dots = document.querySelectorAll('.dot');
-      var progress = document.getElementById('progress');
-
       if (!slides.length) return;
       if (index < 0) index = 0;
       if (index >= slides.length) index = slides.length - 1;
 
       for (var i = 0; i < slides.length; i++) {
         slides[i].classList.remove('active');
-        if (dots[i]) dots[i].classList.remove('active');
       }
 
       current = index;
       slides[current].classList.add('active');
-      if (dots[current]) dots[current].classList.add('active');
+      syncHeaderTheme(slides[current]);
+      syncHeroVideos(slides[current]);
+    }
 
-      progress.style.width = ((current + 1) / slides.length) * 100 + '%';
+    function createHeroVideoLoop(slide, initiallyActive) {
+      var videoA = slide.querySelector('[data-role="videoA"]');
+      var videoB = slide.querySelector('[data-role="videoB"]');
+      if (!videoA || !videoB) {
+        return { slide: slide, setActive: function () {} };
+      }
+
+      var FADE_SEC = 1.5;
+      var BUFFER_SEC = 0.12;
+      var activeVideo = videoA;
+      var standbyVideo = videoB;
+      var isTransitioning = false;
+      var isActive = Boolean(initiallyActive);
+      var fadeTimer = null;
+      var rafId = null;
+
+      function safePlay(video) {
+        var p = video.play();
+        if (p && typeof p.then === 'function') {
+          return p.catch(function () {});
+        }
+        return Promise.resolve();
+      }
+
+      function normalizeLayers() {
+        activeVideo.style.transition = 'none';
+        activeVideo.classList.remove('is-incoming');
+        activeVideo.classList.add('is-base');
+        activeVideo.style.opacity = '1';
+
+        standbyVideo.style.transition = 'none';
+        standbyVideo.classList.remove('is-base');
+        standbyVideo.classList.add('is-incoming');
+        standbyVideo.style.opacity = '0';
+      }
+
+      function finishCrossfade() {
+        if (fadeTimer) {
+          clearTimeout(fadeTimer);
+          fadeTimer = null;
+        }
+        var prev = activeVideo;
+        var next = standbyVideo;
+        activeVideo = next;
+        standbyVideo = prev;
+        normalizeLayers();
+        standbyVideo.pause();
+        try { standbyVideo.currentTime = 0; } catch (e) {}
+        isTransitioning = false;
+      }
+
+      function startCrossfade() {
+        if (isTransitioning || !isActive) return;
+        var dur = activeVideo.duration;
+        if (!dur || !isFinite(dur)) return;
+
+        var fadeSec = Math.min(FADE_SEC, Math.max(0.4, dur * 0.28));
+        isTransitioning = true;
+
+        standbyVideo.style.transition = 'none';
+        standbyVideo.classList.remove('is-base');
+        standbyVideo.classList.add('is-incoming');
+        standbyVideo.style.opacity = '0';
+        try { standbyVideo.currentTime = 0; } catch (e) {}
+
+        safePlay(standbyVideo).then(function () {
+          if (!isActive || !isTransitioning) return;
+          void standbyVideo.offsetWidth;
+          standbyVideo.style.transition = 'opacity ' + fadeSec + 's ease-in-out';
+          standbyVideo.style.opacity = '1';
+
+          fadeTimer = setTimeout(finishCrossfade, Math.round(fadeSec * 1000) + 40);
+        });
+      }
+
+      function tick() {
+        if (!isActive) {
+          rafId = null;
+          return;
+        }
+        if (!isTransitioning && activeVideo.duration && isFinite(activeVideo.duration)) {
+          var fadeSec = Math.min(FADE_SEC, Math.max(0.4, activeVideo.duration * 0.28));
+          var remaining = activeVideo.duration - activeVideo.currentTime;
+          if (remaining <= fadeSec + BUFFER_SEC) {
+            startCrossfade();
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function handleEnded(e) {
+        if (e.target === activeVideo && isActive && !isTransitioning) {
+          startCrossfade();
+        }
+      }
+
+      videoA.addEventListener('ended', handleEnded);
+      videoB.addEventListener('ended', handleEnded);
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && isActive && activeVideo.paused && !isTransitioning) {
+          if (activeVideo.ended) {
+            try { activeVideo.currentTime = 0; } catch (e) {}
+          }
+          safePlay(activeVideo);
+        }
+      });
+
+      function setActive(active) {
+        isActive = active;
+        if (active) {
+          safePlay(activeVideo);
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          if (fadeTimer) {
+            clearTimeout(fadeTimer);
+            fadeTimer = null;
+          }
+          isTransitioning = false;
+          normalizeLayers();
+          activeVideo.pause();
+          standbyVideo.pause();
+          try { standbyVideo.currentTime = 0; } catch (e) {}
+        }
+      }
+
+      normalizeLayers();
+      if (isActive) {
+        safePlay(activeVideo);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        activeVideo.pause();
+        standbyVideo.pause();
+      }
+
+      return { slide: slide, setActive: setActive };
+    }
+
+    var heroVideoLoops = Array.prototype.map.call(
+      document.querySelectorAll('.slide-hero'),
+      function (slide, idx) {
+        return createHeroVideoLoop(slide, idx === 0);
+      }
+    );
+
+    function syncHeroVideos(activeSlide) {
+      for (var i = 0; i < heroVideoLoops.length; i++) {
+        heroVideoLoops[i].setActive(heroVideoLoops[i].slide === activeSlide);
+      }
     }
 
     function changeSlide(step) {
       goToSlide(current + step);
     }
+
+    var proofTabsController = (function initProofTabs() {
+      var tabWrap = document.getElementById('proofTabs');
+      var viewer = document.getElementById('proofStageViewer');
+      if (!tabWrap || !viewer) return { step: function () {} };
+      var btns = tabWrap.querySelectorAll('.proof-tab-btn');
+      var imgs = viewer.querySelectorAll('[data-proof-img]');
+      var activeIdx = 0;
+
+      function activateIndex(idx) {
+        if (!btns.length) return;
+        activeIdx = (idx + btns.length) % btns.length;
+        var key = btns[activeIdx].getAttribute('data-proof');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', i === activeIdx);
+        }
+        for (var j = 0; j < imgs.length; j++) {
+          imgs[j].classList.toggle('active', imgs[j].getAttribute('data-proof-img') === key);
+        }
+      }
+
+      for (var i = 0; i < btns.length; i++) {
+        (function (index) {
+          btns[index].addEventListener('click', function () {
+            activateIndex(index);
+          });
+        })(i);
+      }
+
+      return {
+        step: function (delta) {
+          activateIndex(activeIdx + delta);
+        }
+      };
+    })();
 
     window.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -607,74 +1775,17 @@
       } else if (e.key === 'ArrowLeft' || e.keyCode === 37) {
         e.preventDefault();
         changeSlide(-1);
+      } else if (current === 6 && (e.key === 'ArrowDown' || e.keyCode === 40)) {
+        e.preventDefault();
+        proofTabsController.step(1);
+      } else if (current === 6 && (e.key === 'ArrowUp' || e.keyCode === 38)) {
+        e.preventDefault();
+        proofTabsController.step(-1);
+      } else if (e.key >= '1' && e.key <= '8') {
+        e.preventDefault();
+        goToSlide(Number(e.key) - 1);
       }
     });
-
-    var stainData = {
-      sweat: { color: '#d4b483', text: '교복 땀·피지 찌든 때 (세정 전)' },
-      coffee: { color: '#6f4e37', text: '아메리카노·음료 얼룩 (세정 전)' },
-      mud: { color: '#7c6f64', text: '운동화·흙먼지 생활 오염 (세정 전)' }
-    };
-
-    function setStain(key, btn) {
-      var stage = document.getElementById('stainStage');
-      var blob = document.getElementById('stainBlob');
-      var status = document.getElementById('stainStatus');
-
-      stage.classList.remove('cleaned');
-      blob.style.background = stainData[key].color;
-      status.textContent = '오염 상태: ' + stainData[key].text;
-
-      var siblings = btn.parentElement.querySelectorAll('.chip-btn');
-      for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove('active');
-      btn.classList.add('active');
-    }
-
-    function runClean() {
-      var stage = document.getElementById('stainStage');
-      var status = document.getElementById('stainStatus');
-      stage.classList.add('cleaned');
-      status.textContent = '✨ 7중 복합 효소 분해 완료! 잔여 얼룩 99.4% 제거';
-    }
-
-    var scents = [
-      {
-        bg: '#EAE1D3',
-        notes: 'TOP: 화이트 코튼 · HEART: 맑은 비누거품 · BASE: 소프트 머스크',
-        title: '01. Pure Soap Breeze (퓨어 솝 브리즈)',
-        desc: '방금 샤워하고 나온 듯 깨끗하고 포근한 비누 향. 2030 자취생과 주부 모두에게 가장 사랑받는 시그니처 향입니다.'
-      },
-      {
-        bg: '#fef6e4',
-        notes: 'TOP: 청귤·유자 · HEART: 네롤리 · BASE: 화이트 시더',
-        title: '02. Green Citrus Pop (그린 시트러스 팝)',
-        desc: '톡 쏘는 청귤과 상큼한 시트러스가 어우러져 꿉꿉한 빨래 냄새와 땀 냄새를 산뜻하게 잡아주는 청량 계열 향입니다.'
-      },
-      {
-        bg: '#e8f3e8',
-        notes: 'TOP: 유칼립투스 · HEART: 편백나무 잎 · BASE: 베티버',
-        title: '03. Forest Morning Dew (포레스트 모닝 듀)',
-        desc: '비 온 뒤 숲속을 걷는 듯 차분하고 맑은 허브·우디 향. 집안 공간에 편안한 휴식감을 채워줍니다.'
-      },
-      {
-        bg: '#e6f3fa',
-        notes: 'TOP: 스피어민트 · HEART: 워터리 릴리 · BASE: 앰버',
-        title: '04. Cool Aqua Mint (쿨 아쿠아 민트)',
-        desc: '활동량이 많은 청소년 의류와 스포츠웨어에 최적화된 시원하고 깔끔한 쿨링 아쿠아 향입니다.'
-      }
-    ];
-
-    function setScent(idx, btn) {
-      var preview = document.getElementById('scentPreview');
-      preview.style.background = scents[idx].bg;
-      document.getElementById('scentNotes').textContent = scents[idx].notes;
-      document.getElementById('scentTitle').textContent = scents[idx].title;
-      document.getElementById('scentDesc').textContent = scents[idx].desc;
-
-      var siblings = btn.parentElement.querySelectorAll('.chip-btn');
-      for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove('active');
-      btn.classList.add('active');
-    }
   </script>
 </body>
 </html>
