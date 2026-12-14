@@ -492,8 +492,8 @@
     }
 
     .metric-sub {
-      font-size: 0.82rem;
-      color: rgba(237, 228, 213, 0.64);
+      font-size: 0.88rem;
+      color: rgba(237, 228, 213, 0.78);
     }
 
     /* =========================================
@@ -510,21 +510,21 @@
       padding: 56px 52px 52px 0;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      gap: clamp(32px, 5vh, 56px);
       min-height: 0;
     }
 
     .science-content {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 34px;
+      gap: 42px;
     }
 
     .ph-section {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .ph-header-row {
@@ -541,7 +541,7 @@
     }
 
     .ph-big .ph-num {
-      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-size: clamp(2.15rem, 3.2vw, 3rem);
       font-weight: 800;
       color: var(--accent-olive);
       letter-spacing: -0.03em;
@@ -549,14 +549,14 @@
     }
 
     .ph-big .ph-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.02em;
     }
 
     .ph-note {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -630,7 +630,7 @@
 
     .science-pillars {
       border-top: 1px solid var(--hairline);
-      padding-top: 30px;
+      padding-top: 34px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
@@ -642,7 +642,7 @@
     }
 
     .sp-label {
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--accent);
@@ -650,7 +650,7 @@
     }
 
     .sp-val {
-      font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+      font-size: clamp(1.55rem, 2.25vw, 2.1rem);
       font-weight: 800;
       color: var(--accent-text);
       letter-spacing: -0.02em;
@@ -658,9 +658,9 @@
     }
 
     .sp-desc {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--muted);
-      line-height: 1.48;
+      line-height: 1.52;
     }
 
     .metaphor-panel {
@@ -753,7 +753,7 @@
       gap: 14px;
       align-items: baseline;
       position: relative;
-      opacity: 0.56;
+      opacity: 0.68;
       transition: opacity 0.25s ease, background 0.25s ease;
       font-family: inherit;
     }
@@ -771,7 +771,7 @@
     }
 
     .proof-tab-btn:hover {
-      opacity: 0.86;
+      opacity: 0.9;
       background: rgba(234, 224, 206, 0.04);
     }
 
@@ -800,8 +800,8 @@
     }
 
     .proof-tab-desc {
-      font-size: 0.92rem;
-      color: rgba(237, 228, 213, 0.78);
+      font-size: 0.95rem;
+      color: rgba(237, 228, 213, 0.84);
       line-height: 1.48;
     }
 
@@ -893,7 +893,7 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 18px;
       width: 100%;
-      height: min(60vh, 500px);
+      height: min(64vh, 570px);
       align-items: stretch;
       margin-top: 12px;
     }
@@ -932,12 +932,12 @@
     .scent-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       padding: 0 2px;
     }
 
     .scent-en {
-      font-size: clamp(0.88rem, 1.05vw, 1.02rem);
+      font-size: clamp(0.95rem, 1.12vw, 1.12rem);
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.015em;
@@ -946,14 +946,14 @@
     }
 
     .scent-ko {
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent-olive);
       line-height: 1.25;
     }
 
     .scent-notes {
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.38;
       white-space: nowrap;
@@ -1177,11 +1177,15 @@
       }
 
       .scent-en {
-        font-size: 0.86rem;
+        font-size: 0.9rem;
+      }
+
+      .scent-ko {
+        font-size: 0.82rem;
       }
 
       .scent-notes {
-        font-size: 0.74rem;
+        font-size: 0.78rem;
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
@@ -1189,10 +1193,11 @@
 
       .science-left {
         padding: 36px 40px 32px 0;
+        gap: 28px;
       }
 
       .science-content {
-        gap: 24px;
+        gap: 28px;
       }
 
       .slide.slide-proof {
@@ -1362,8 +1367,8 @@
             <div class="craft-row">
               <div class="craft-num">01</div>
               <div>
-                <h3>인체공학적 펌프형 구조</h3>
-                <p>젖은 손으로도 미끄러짐 없이 한 번에 적정량을 안정적으로 토출</p>
+                <h3>원터치 펌프형 구조</h3>
+                <p>젖은 손으로도 미끄러짐 없이 한 번에 적정량을 깔끔하게 토출</p>
               </div>
             </div>
             <div class="craft-row">
